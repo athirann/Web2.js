@@ -1,8 +1,7 @@
-import { searchDiscogs } from "../api/discogs.js";
-import release from "./release.js";
+import { searchDiscogs } from "../api/discogs";
 
 
 
 riot.compile().then(() => {
-    riot.mount("app");
+    riot.mount("app",{searchDiscogs});
 });

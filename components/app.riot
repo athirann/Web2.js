@@ -31,7 +31,37 @@
 
 <script> 
 
+export default{
+   props: ["searchDiscogs"],
+  state:{
+    recherchetype:"",
+    query: "",
+    informations: [],
+    pagination: [],
+  },
 
+  onMounted(){},
+  
+  updateQuery(event){ 
+    this.state.query = event.target.value;
+    console.log("update"+this.state.query);
+    
+  },
+  
+  updaterecherchetype(event){
+    
+    this.state.recherchetype = event.target.value;
+  },
+  
+  
+  async search() {        
+    console.log(this.state.query);
+    const donnees = await searchDiscogs(this.state.query, this.state.recherchetype );
+    this.state.pagination = donnees.pagination;
+    this.state.informations = donnees.results;
+    this.update();
+  }
+};
 
 
 
