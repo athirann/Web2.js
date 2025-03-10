@@ -1,0 +1,42 @@
+<app>
+  
+<h1>Recherche musicalee</h1>
+<h3>Nombre total de résultats : {state.pagination ? state.pagination.items : ""}</h3>
+<select id="recherchetype" onchange={updaterecherchetype}>
+<option value="artist">Par Artiste</option>
+<option value="master">Master</option>
+<option value="release">Release</option>
+</select>
+
+
+
+<input type="text" oninput={updateQuery} placeholder="Rechercher">
+<button onclick={search}>Rechercher</button>
+
+<button id="releaseButton">Go to Release</button>
+
+
+<ul>
+<li each={item in state.informations}>
+<h2> Artiste : {item.title}</h2>
+<p> Pays : {item.country}</p>
+<p> Date : {item.year}</p>
+<p> Label : {item.label}</p>
+<p> Genre : {item.genre}</p>
+<img src={item.cover_image}/>
+</li>
+</ul>
+
+
+
+<script> 
+
+
+
+
+
+</script>
+
+
+
+</app>
