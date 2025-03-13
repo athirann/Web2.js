@@ -4,7 +4,6 @@
 <h3>Nombre total de résultats : {state.pagination ? state.pagination.items : ""}</h3>
 <select id="recherchetype" onchange={updaterecherchetype}>
 <option value="artist">Par Artiste</option>
-<option value="master">Master</option>
 <option value="release">Release</option>
 </select>
 
@@ -13,38 +12,39 @@
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
 <button onclick={search}>Rechercher</button>
 
-<button id="releaseButton">Go to Release</button>
-
-
 <ul>
 <li each={item in state.informations}>
 <h2> Artiste : {item.title}</h2>
+<a onclick={() => goRelease(item.master_id)}><p> Artiste : {item.title}</p></a>
 <p> Pays : {item.country}</p>
 <p> Date : {item.year}</p>
 <p> Label : {item.label}</p>
 <p> Genre : {item.genre}</p>
+<p> Master id :  {item.master_id}</p>
+
 <img src={item.cover_image}/>
 </li>
 </ul>
 
-
-
 <script> 
 
 export default{
-   props: ["searchDiscogs"],
   state:{
-    recherchetype:"",
+    recherchetype: "",
     query: "",
     informations: [],
     pagination: [],
   },
 
-  onMounted(){},
+
+  goRelease(master_id) {
+    route("/release"); 
+    },
+  
+
   
   updateQuery(event){ 
     this.state.query = event.target.value;
-    console.log("update"+this.state.query);
     
   },
   
@@ -55,13 +55,13 @@ export default{
   
   
   async search() {        
-    console.log(this.state.query);
-    const donnees = await searchDiscogs(this.state.query, this.state.recherchetype );
+    const donnees = await window.searchDiscogs(this.state.query, this.state.recherchetype );
     this.state.pagination = donnees.pagination;
     this.state.informations = donnees.results;
     this.update();
   }
 };
+
 
 
 

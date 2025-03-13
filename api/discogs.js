@@ -6,3 +6,12 @@ export async function searchDiscogs(query, recherchetype) {
     return réponses.json(); 
    
 }
+
+export async function masterdiscogs(master_id) {    
+    const réponses = await fetch(`https://api.discogs.com/masters/${master_id}"`);
+    return réponses.json(); 
+   
+}
+
+window.searchDiscogs = searchDiscogs;
+window.master_id = masterdiscogs;
