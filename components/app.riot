@@ -1,9 +1,8 @@
 <app>
-  
 <h1>Recherche musicalee</h1>
 <h3>Nombre total de résultats : {state.pagination ? state.pagination.items : ""}</h3>
 <select id="recherchetype" onchange={updaterecherchetype}>
-<option value="artist">Par Artiste</option>
+<option value="release">Par Artiste</option>
 <option value="release">Release</option>
 </select>
 
@@ -12,10 +11,13 @@
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
 <button onclick={search}>Rechercher</button>
 
+<router >
 <ul>
 <li each={item in state.informations}>
 <h2> Artiste : {item.title}</h2>
-<a onclick={() => goRelease(item.master_id)}><p> Artiste : {item.title}</p></a>
+
+<a href={"/~nagathur/projet/release/" + item.master_id}>Album : {item.title}</a>
+
 <p> Pays : {item.country}</p>
 <p> Date : {item.year}</p>
 <p> Label : {item.label}</p>
@@ -25,6 +27,12 @@
 <img src={item.cover_image}/>
 </li>
 </ul>
+</router>
+
+
+<route path="/~nagathur/projet/release/:id">
+    <release master_id={route.params.id}></release>
+</route>
 
 <script> 
 
@@ -35,13 +43,6 @@ export default{
     informations: [],
     pagination: [],
   },
-
-
-  goRelease(master_id) {
-    route("/release"); 
-    },
-  
-
   
   updateQuery(event){ 
     this.state.query = event.target.value;
@@ -62,7 +63,7 @@ export default{
   }
 };
 
-
+base: 'https://dwarves.iut-fbleau.fr/~nagathur/projet/'
 
 
 </script>

@@ -1,20 +1,24 @@
 <release>
 
   <h1>Page Release</h1>
-<button onclick="{goApp}">Home</button>
-
 
 <script>
+export default {
+  props: ["master_id"],
 
-export default{
-
-  goApp(){
-    route("/");
-  }
-
-
+  state:{
+    albumData: [],
+   
+  },
   
+  async onMounted() {
+    const donnees = await window.master_id(this.props.master_id);
+    this.state.albumData = donnees;
+    console.log(this.state.albumData);
+    this.update();
+  },
 };
+</script>
 
- </script>
 </release>
+

@@ -1,23 +1,6 @@
 
 
-riot.compile().then(() => {
+riot.register('router', route.Router);
+riot.register('route', route.Route);
 
-    route("/", () => {
-        riot.unmount("release");
-        riot.mount("app");
-
-    })
-
-
-   route("/release", async () =>  {
-      riot.unmount("app");
-      riot.mount("release");      
-      });   
-    
-    route.start(true);
-
-
-
-
-    
-});
+riot.compile().then(() => {riot.mount("app");});

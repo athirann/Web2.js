@@ -8,7 +8,7 @@ export async function searchDiscogs(query, recherchetype) {
 }
 
 export async function masterdiscogs(master_id) {    
-    const réponses = await fetch(`https://api.discogs.com/masters/${master_id}"`);
+    const réponses = await fetch(`https://api.discogs.com/masters/${master_id}`);
     return réponses.json(); 
    
 }
