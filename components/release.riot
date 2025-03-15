@@ -2,17 +2,64 @@
 
   <h1>Page Release</h1>
 
+  <div if={state.albumData}>
+      <h2>{state.albumData.title}</h2>
+    <p>Master ID : {state.albumData.id}</p>
+    <p>Année : {state.albumData.year}</p>
+    <p>Genres : {state.albumData.genres ? state.albumData.genres.join(", ") : "Non spécifié"}</p>
+    <p>Styles : {state.albumData.styles ? state.albumData.styles.join(", ") : "Non spécifié"}</p>
+    <p>Qualité des données : {state.albumData.data_quality}</p>
+
+ <h3>Artistes</h3>
+    <ul if={state.albumData.artists}>
+      <li each={artist in state.albumData.artists}>
+        <p>Nom : {artist.name}</p>
+        <a if={artist.resource_url} href={artist.resource_url} target="_blank">Voir l'artiste</a>
+      </li>
+    </ul>
+
+
+<h3>Tracklist</h3>
+    <ul if={state.albumData.tracklist}>
+      <li each={track in state.albumData.tracklist}>
+        <p>{track.position} - {track.title} - {track.duration} </p>
+      </li>
+    </ul>
+
+
+    <h3>Vidéos</h3>
+    <ul if={state.albumData.videos}>
+      <li each={video in state.albumData.videos}>
+        <a href={video.uri} target="_blank">{video.title}</a>
+      </li>
+    </ul>
+
+
+
+<h3>Image</h3>
+    <img if={state.albumData.images && state.albumData.images.length > 0} 
+         src={state.albumData.images[0].resource_url} 
+         alt="Cover Image">
+
+    <h3>Note de l'album</h3>
+    <p if={state.albumData.notes}>{state.albumData.notes}</p>
+      </div>
+
+
+
+      
+
 <script>
 export default {
   props: ["master_id"],
 
   state:{
-    albumData: [],
+    albumData: null ,
    
   },
   
   async onMounted() {
-    const donnees = await window.master_id(this.props.master_id);
+    const donnees = await window.masterdiscogs(this.props.master_id);
     this.state.albumData = donnees;
     console.log(this.state.albumData);
     this.update();

@@ -13,5 +13,12 @@ export async function masterdiscogs(master_id) {
    
 }
 
+export async function artistDiscogs(artists_id) {    
+    const réponses = await fetch(`https://api.discogs.com/artists/${artists_id}`);
+    return réponses.json(); 
+   
+}
+
 window.searchDiscogs = searchDiscogs;
-window.master_id = masterdiscogs;
+window.masterdiscogs = masterdiscogs;
+window.artistDiscogs = artistDiscogs;

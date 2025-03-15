@@ -1,0 +1,31 @@
+<artists>
+
+<div if={state.artistsData}>
+<h2>{state.artistsData.name}</h2>
+<p>Nom complet : {state.artistsData.realname}</p>
+<p>Biographie : {state.artistsData.profile}</p>
+
+
+
+
+<script>
+
+export default {
+  props: ["artists_id"],
+
+  state:{
+    artistsData: null ,
+   
+  },
+  
+  async onMounted() {
+    const donnees = await window.artistDiscogs(this.props.artists_id);
+    this.state.artistsData = donnees;
+    console.log(this.state.artistsData);
+    this.update();
+  },
+};
+
+</script>
+
+</artists>

@@ -1,8 +1,11 @@
 <app>
-<h1>Recherche musicalee</h1>
+<router >
+<route path="/~nagathur/projet">
+  <h1>Apple MUSICK</h1>
 <h3>Nombre total de résultats : {state.pagination ? state.pagination.items : ""}</h3>
 <select id="recherchetype" onchange={updaterecherchetype}>
-<option value="release">Par Artiste</option>
+<option>Quelle Type</option>
+<option value="artists">Par Artiste</option>
 <option value="release">Release</option>
 </select>
 
@@ -11,27 +14,25 @@
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
 <button onclick={search}>Rechercher</button>
 
-<router >
 <ul>
 <li each={item in state.informations}>
-<h2> Artiste : {item.title}</h2>
-
-<a href={"/~nagathur/projet/release/" + item.master_id}>Album : {item.title}</a>
-
-<p> Pays : {item.country}</p>
-<p> Date : {item.year}</p>
-<p> Label : {item.label}</p>
-<p> Genre : {item.genre}</p>
-<p> Master id :  {item.master_id}</p>
+<a if={state.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}> <h2>  Album : {item.title} </h2></a>
+<a if={state.recherchetype === "artists"} href={"/~nagathur/projet/artists/" + item.id}> <h2>Artiste : {item.title} </h2> </a>
 
 <img src={item.cover_image}/>
 </li>
 </ul>
+</route>
+
 </router>
 
 
 <route path="/~nagathur/projet/release/:id">
     <release master_id={route.params.id}></release>
+</route>
+
+<route path="/~nagathur/projet/artists/:id">
+    <artists artists_id={route.params.id}></artists>
 </route>
 
 <script> 
@@ -63,7 +64,6 @@ export default{
   }
 };
 
-base: 'https://dwarves.iut-fbleau.fr/~nagathur/projet/'
 
 
 </script>
