@@ -1,0 +1,297 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2c2f3b; /* Bleu foncé pour l'arrière-plan */
+    color: #e1e1e1; /* Texte clair */
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Navbar (Bar) */
+  bar {
+    background-color: #3a3f52;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    border-radius: 15px; /* Arrondir les bords de la barre de navigation */
+  }
+  
+  /* Pour les éléments à l'intérieur de la barre de recherche */
+  bar h1 {
+    margin: 0;
+    font-size: 32px;
+  }
+  
+  bar h5 {
+    margin: 0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  
+  bar h5:hover {
+    color: #1db954; /* Accent vert lumineux */
+  }
+  
+  bar select, bar input, bar button {
+    padding: 8px 15px;
+    margin: 0 10px;
+    font-size: 16px;
+    border-radius: 10px; /* Arrondir les coins des éléments */
+    border: 1px solid #555;
+    background-color: #444;
+    color: #e1e1e1;
+  }
+  
+  bar button {
+    background-color: #1db954;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 10px; /* Arrondir le bouton */
+  }
+  
+  bar button:hover {
+    background-color: #1ed760;
+  }
+  
+  bar select, bar input {
+    border-radius: 10px; /* Arrondir les bordures des inputs et du select */
+  }
+  
+  bar select:focus, bar input:focus {
+    outline: none;
+    border-color: #1db954; /* Ajout d'une bordure verte quand l'élément est en focus */
+  }
+  
+
+  bar a i {
+    font-size: 30px; /* Ajuste la taille de l'icône */
+    color: white; /* Couleur de l'icône */
+    transition: color 0.3s;
+  }
+  
+  bar a i:hover {
+    color: #1db954; /* Couleur de l'icône au survol */
+  }
+  
+  /* Grid layout for results */
+  .result {
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 éléments par ligne */
+    gap: 30px; /* Espacement entre les "carrés" */
+    max-width: 90%; /* Réduit l'espace entre la grille et les bords de la page */
+    margin: 0 auto; /* Centre la grille sur la page */
+  }
+  
+  .grid-item {
+    background-color: #3a3f52;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  
+  .grid-item:hover {
+    transform: scale(1.05); /* Effet au survol */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .grid-item img {
+    width: 150px; /* Taille fixe pour les images */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .grid-item h2.title {
+    font-size: 18px;
+    margin: 0;
+    color: #e1e1e1;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .grid-item h2.title:hover {
+    color: #1db954;
+  }
+  
+  .grid-item a {
+    text-decoration: none;
+  }
+  
+  .release-info {
+    font-size: 18px;
+    color: #e1e1e1;
+    margin-bottom: 20px;
+  }
+  
+  .data {
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    font-size: 24px;
+    color: #1db954;
+    margin-top: 20px;
+  }
+  
+  /* Style de l'image et de la tracklist */
+  .release-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes : une pour les informations, une autre pour l'image */
+    gap: 30px; /* Espacement entre les colonnes */
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #3a3f52;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #e1e1e1;
+    box-sizing: border-box;
+  }
+  
+  /* Style pour les containers de chaque section */
+  .album-info-container,
+  .artists-container,
+  .tracklist-container,
+  .release-image-container,
+  .note-container {
+    background-color: #444;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+  
+  h3, h1 {
+    color: #1db954;
+  }
+  
+  /* Style pour la section des artistes */
+  .artists-container ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  .artists-container li {
+    margin-bottom: 10px;
+  }
+  
+  /* Style pour la tracklist */
+  .tracklist-container ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  .tracklist-container li {
+    margin-bottom: 10px;
+  }
+  
+  /* Image de l'album */
+  .release-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .release-image-container img {
+    max-width: 300px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  
+  /* Style pour la note de l'album */
+  .note-container {
+    cursor: pointer;
+    padding: 15px;
+    background-color: #444;
+    border-radius: 10px;
+  }
+  
+  .note-container:hover {
+    background-color: #1db954;
+  }
+  
+  /* Rendre l'affichage réactif sur petits écrans */
+  @media (max-width: 768px) {
+    .release-container {
+      grid-template-columns: 1fr; /* Passer à une seule colonne sur les petits écrans */
+    }
+  }
+  
+  
+  .artists-info p {
+    font-size: 18px;
+    color: #e1e1e1;
+    margin: 10px 0;
+  }
+  
+  .artists-info h2 {
+    font-size: 28px;
+    color: #e1e1e1;
+  }
+  
+  .artists-info a {
+    color: #1db954;
+    text-decoration: none;
+  }
+  
+  .artists-info a:hover {
+    text-decoration: underline;
+  }
+  
+  h3 {
+    font-size: 24px;
+    margin-top: 20px;
+    color: #1db954;
+  }
+  
+  h2 {
+    font-size: 28px;
+    color: #e1e1e1;
+  }
+  
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  
+  .pagination button {
+    background-color: #1db954;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .pagination button:hover {
+    background-color: #1ed760;
+  }
+  
+  .pagination button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+  }
+  

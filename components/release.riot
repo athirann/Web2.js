@@ -1,61 +1,59 @@
 <release>
 
-  <h1>Page Release</h1>
+<div if={state.albumData}>
+  <div class="release-container" >
 
-  <div if={state.albumData}>
-      <h2>{state.albumData.title}</h2>
-    <p>Master ID : {state.albumData.id}</p>
-    <p>Année : {state.albumData.year}</p>
-    <p>Genres : {state.albumData.genres ? state.albumData.genres.join(", ") : "Non spécifié"}</p>
-    <p>Styles : {state.albumData.styles ? state.albumData.styles.join(", ") : "Non spécifié"}</p>
-    <p>Qualité des données : {state.albumData.data_quality}</p>
+  <div class="album-info-container">
+<h1>{state.albumData.title}</h1>
+<p>Master ID : {state.albumData.id}</p>
+<p>Année : {state.albumData.year}</p>
+<p>Genres : {state.albumData.genres ? state.albumData.genres.join(", ") : "Non spécifié"}</p>
+<p>Styles : {state.albumData.styles ? state.albumData.styles.join(", ") : "Non spécifié"}</p>
+<p>Qualité des données : {state.albumData.data_quality}</p>
+</div>
 
- <h3>Artistes</h3>
-    <ul if={state.albumData.artists}>
-      <li each={artist in state.albumData.artists}>
-        <p>Nom : {artist.name}</p>
-        <a if={artist.resource_url} href={artist.resource_url} target="_blank">Voir l'artiste</a>
-      </li>
-    </ul>
+<div class="artists-container">
+<h3 class="artists ">Artistes</h3>
+<ul if={state.albumData.artists}>
+<li each={artist in state.albumData.artists}>
+<p>Nom : {artist.name}</p>
+<a if={artist.resource_url} href={artist.resource_url} target="_blank">Voir l'artiste</a>
+</li>
+</ul>
+</div>
 
+<div class="tracklist-container">
+<h3 class="tracklist ">Tracklist</h3>
+<ul if={state.albumData.tracklist}>
+<li each={track in state.albumData.tracklist}>
+<p>{track.position} - {track.title} - {track.duration} </p>
+</li>
+</ul>
+</div>
 
-<h3>Tracklist</h3>
-    <ul if={state.albumData.tracklist}>
-      <li each={track in state.albumData.tracklist}>
-        <p>{track.position} - {track.title} - {track.duration} </p>
-      </li>
-    </ul>
-
-
-    <h3>Vidéos</h3>
-    <ul if={state.albumData.videos}>
-      <li each={video in state.albumData.videos}>
-        <a href={video.uri} target="_blank">{video.title}</a>
-      </li>
-    </ul>
-
-
-
-<h3>Image</h3>
-    <img if={state.albumData.images && state.albumData.images.length > 0} 
-         src={state.albumData.images[0].resource_url} 
-         alt="Cover Image">
-
-    <h3>Note de l'album</h3>
-    <p if={state.albumData.notes}>{state.albumData.notes}</p>
-      </div>
+<div class="release-image-container">
+<h3 class="release-image">Image</h3>
+<img if={state.albumData.images && state.albumData.images.length > 0} 
+src={state.albumData.images[0].resource_url} 
+alt="Cover Image">
+</div>
+<div class="note-container">
+<h3 class="note" >Note de l'album</h3>
+<p if={state.albumData.notes}>{state.albumData.notes}</p>
+</div>
+</div>
 
 
+</div>
 
-      
 
 <script>
 export default {
   props: ["master_id"],
-
+  
   state:{
     albumData: null ,
-   
+    
   },
   
   async onMounted() {

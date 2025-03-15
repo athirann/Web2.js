@@ -1,0 +1,50 @@
+<bar>
+<h1><i class="fas fa-music"></i> Apple Music</h1>
+<a href="/~nagathur/projet/"> <i class="fas fa-home"></i> </a>   
+<select id="recherchetype" onchange={updateType}>
+<option>Type ? </option>
+<option value="artists">Par Artiste</option>
+<option value="release">Release</option>
+</select>
+
+
+
+<input type="text" oninput={updateQuery} placeholder="Rechercher">
+<button onclick={search}>Rechercher</button>
+
+
+<route path="/~nagathur/projet/">
+</route>
+
+
+<script>
+
+export default {
+    bar: {
+        query: "",
+        recherchetype: "artists"
+    },
+    
+    updateQuery(event) {
+        this.bar.query = event.target.value;
+    },
+    
+    updateType(event) {
+        this.bar.recherchetype = event.target.value;
+    },
+    
+    search() {
+        if (this.props.onsearch) {
+          this.props.onsearch({
+            query: this.bar.query,
+            recherchetype: this.bar.recherchetype
+          });
+        }
+      }
+};
+
+
+</script>
+
+
+</bar>

@@ -1,65 +1,55 @@
 <app>
+
+<bar onsearch={search}></bar>
+
 <router >
 <route path="/~nagathur/projet">
-  <h1>Apple MUSICK</h1>
-<h3>Nombre total de résultats : {state.pagination ? state.pagination.items : ""}</h3>
-<select id="recherchetype" onchange={updaterecherchetype}>
-<option>Quelle Type</option>
-<option value="artists">Par Artiste</option>
-<option value="release">Release</option>
-</select>
+<h3>Nombre total de résultats : {app.pagination ? app.pagination.items : ""}</h3>
 
+<div class="result">
+        <div class="grid-container">
+          <div class="grid-item" each={item in app.results}>
+            <a if={app.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}>
+              <h2 class="title"> {item.title} </h2>
+            </a>
+            <a if={app.recherchetype === "artists"} href={"/~nagathur/projet/artists/" + item.id}>
+              <h2 class="title"> {item.title} </h2> 
+            </a>
+            <img class="image" src={item.cover_image} alt="Cover" />
+          </div>
+        </div>
+      </div>
 
-
-<input type="text" oninput={updateQuery} placeholder="Rechercher">
-<button onclick={search}>Rechercher</button>
-
-<ul>
-<li each={item in state.informations}>
-<a if={state.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}> <h2>  Album : {item.title} </h2></a>
-<a if={state.recherchetype === "artists"} href={"/~nagathur/projet/artists/" + item.id}> <h2>Artiste : {item.title} </h2> </a>
-
-<img src={item.cover_image}/>
-</li>
-</ul>
 </route>
 
 </router>
 
 
 <route path="/~nagathur/projet/release/:id">
-    <release master_id={route.params.id}></release>
+<release master_id={route.params.id}></release>
 </route>
 
 <route path="/~nagathur/projet/artists/:id">
-    <artists artists_id={route.params.id}></artists>
+<artists artists_id={route.params.id}></artists>
 </route>
 
 <script> 
 
 export default{
-  state:{
+  app:{
     recherchetype: "",
     query: "",
-    informations: [],
+    results: [],
     pagination: [],
   },
   
-  updateQuery(event){ 
-    this.state.query = event.target.value;
-    
-  },
   
-  updaterecherchetype(event){
-    
-    this.state.recherchetype = event.target.value;
-  },
-  
-  
-  async search() {        
-    const donnees = await window.searchDiscogs(this.state.query, this.state.recherchetype );
-    this.state.pagination = donnees.pagination;
-    this.state.informations = donnees.results;
+  async search(bar) {
+    this.app.recherchetype = bar.recherchetype;
+    this.app.query = bar.query;
+    const donnees = await window.searchDiscogs(this.app.query, this.app.recherchetype );
+    this.app.pagination = donnees.pagination;
+    this.app.results = donnees.results;
     this.update();
   }
 };
@@ -67,7 +57,4 @@ export default{
 
 
 </script>
-
-
-
 </app>
