@@ -1,12 +1,20 @@
 <artists>
 
 <div if={state.artistsData}>
+
+<div class="artists-container">
+<div class="artist-info-container">
 <h2>{state.artistsData.name}</h2>
 <p>Nom complet : {state.artistsData.realname}</p>
+</div>
+
+<div class="artist-profile-container">
 <p>Biographie : {state.artistsData.profile}</p>
+</div>
 
 
-
+</div>
+  </div>
 
 <script>
 

@@ -2,10 +2,12 @@
 export async function searchDiscogs(query, recherchetype) {
     const clé = "sPVQOLTUrXqgLRRLjABy"; 
     const clépassecrete = "SEvKLkaIiSpNomhZNdiOxyVlBGEwOJRA";
-    const réponses = await fetch(`https://api.discogs.com/database/search?q=${query}&type=${recherchetype}&key=${clé}&secret=${clépassecrete}`);
+    const réponses = await fetch(`https://api.discogs.com/database/search?q=${query}&per_page=500&type=${recherchetype}&key=${clé}&secret=${clépassecrete}`);
     return réponses.json(); 
    
 }
+
+
 
 export async function masterdiscogs(master_id) {    
     const réponses = await fetch(`https://api.discogs.com/masters/${master_id}`);
@@ -22,3 +24,7 @@ export async function artistDiscogs(artists_id) {
 window.searchDiscogs = searchDiscogs;
 window.masterdiscogs = masterdiscogs;
 window.artistDiscogs = artistDiscogs;
+
+//https://api.discogs.com/database/search?release_title=${query}&per_page=10&type=${recherchetype}&key=sPVQOLTUrXqgLRRLjABy&secret=SEvKLkaIiSpNomhZNdiOxyVlBGEwOJRA
+
+

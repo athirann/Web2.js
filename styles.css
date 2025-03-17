@@ -237,26 +237,53 @@ body {
   }
   
   
-  .artists-info p {
-    font-size: 18px;
+  .artists-container {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 seule colonne */
+    gap: 30px; /* Espacement entre les "containers" */
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #3a3f52;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     color: #e1e1e1;
-    margin: 10px 0;
+    box-sizing: border-box;
   }
   
-  .artists-info h2 {
-    font-size: 28px;
-    color: #e1e1e1;
+  /* Section des informations de l'artiste (Nom, etc.) */
+  .artist-info-container {
+    background-color: #444;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
   }
   
-  .artists-info a {
+  /* Section de la biographie de l'artiste */
+  .artist-profile-container {
+    background-color: #444;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+  
+  /* Style pour les titres */
+  h2, h3 {
     color: #1db954;
-    text-decoration: none;
   }
   
-  .artists-info a:hover {
-    text-decoration: underline;
+  /* Style pour les paragraphes */
+  p {
+    color: #e1e1e1;
+    font-size: 16px;
   }
   
+  /* Rendre l'affichage réactif sur petits écrans */
+  @media (max-width: 768px) {
+    .artists-container {
+      grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+  }
   h3 {
     font-size: 24px;
     margin-top: 20px;
@@ -266,32 +293,5 @@ body {
   h2 {
     font-size: 28px;
     color: #e1e1e1;
-  }
-  
-  /* Pagination */
-  .pagination {
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
-  }
-  
-  .pagination button {
-    background-color: #1db954;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    margin: 0 5px;
-    cursor: pointer;
-    border-radius: 5px;
-  }
-  
-  .pagination button:hover {
-    background-color: #1ed760;
-  }
-  
-  .pagination button:disabled {
-    background-color: #555;
-    cursor: not-allowed;
   }
   

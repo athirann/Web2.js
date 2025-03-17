@@ -12,10 +12,11 @@
             <a if={app.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}>
               <h2 class="title"> {item.title} </h2>
             </a>
-            <a if={app.recherchetype === "artists"} href={"/~nagathur/projet/artists/" + item.id}>
+            <a if={app.recherchetype === "artist"} href={"/~nagathur/projet/artists/" + item.id}>
               <h2 class="title"> {item.title} </h2> 
             </a>
             <img class="image" src={item.cover_image} alt="Cover" />
+            <p>{item.community.want}  {item.community.have} </p>
           </div>
         </div>
       </div>
@@ -47,9 +48,13 @@ export default{
   async search(bar) {
     this.app.recherchetype = bar.recherchetype;
     this.app.query = bar.query;
+
+  
+
     const donnees = await window.searchDiscogs(this.app.query, this.app.recherchetype );
     this.app.pagination = donnees.pagination;
     this.app.results = donnees.results;
+    console.log(donnees);
     this.update();
   }
 };
