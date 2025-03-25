@@ -1,50 +1,81 @@
 <bar>
-<h1><i class="fas fa-music"></i> APPOULE mouuuusikk</h1>
-<a href="/~nagathur/projet/"> <i class="fas fa-home"></i> </a>   
+
+
+<div class="logo-title">
+<img src="styles/apple.png" alt="Logo aPeule Muzic">
+<h1 class="bar "><a href="/~nagathur/projet/">aPeule Muzik</a></h1>
+</div>
+
+<div class="controls">
 <select id="recherchetype" onchange={updateType}>
 <option>Type ? </option>
-<option value="artist">Par Artiste</option>
+<option value="artists">Par Artiste</option>
 <option value="release">Release</option>
 </select>
-
-
 
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
 <button onclick={search}>Rechercher</button>
 
+<a class="buttonconnect" href="/~nagathur/projet/authlogin/" if={!userConnected}>Connexion</a>
 
-<route path="/~nagathur/projet/">
-</route>
+<div class="user-menu" if={userConnected}>
+    <img src="styles/user-icon.png" alt="User Icon" class="user-icon">
+    <div class="dropdown">
+    <a href="/~nagathur/projet/account/">Mes compte</a>
+      <a href="/~nagathur/projet/favorites/">Mes Favoris</a>
+      <button onclick={logout} class="logout-btn">Déconnexion</button>
+    </div>
+  </div>
+</div>
 
 
 <script>
 
 export default {
-    bar: {
-        query: "",
-        recherchetype: "artists"
-    },
-    
-    updateQuery(event) {
-        this.bar.query = event.target.value;
-    },
-    
-    updateType(event) {
-        this.bar.recherchetype = event.target.value;
-    },
-    
-    search() {
-        if (this.props.onsearch) {
-          this.props.onsearch({
-            query: this.bar.query,
-            recherchetype: this.bar.recherchetype
-          });
-        }
+  bar: {
+    query: "",
+    recherchetype: "artists"
+  },
+  
+  updateQuery(event) {
+    this.bar.query = event.target.value;
+  },
+  
+  updateType(event) {
+    this.bar.recherchetype = event.target.value;
+  },
+  
+  search() {
+    if (this.props.onsearch) {
+      this.props.onsearch({
+        query: this.bar.query,
+        recherchetype: this.bar.recherchetype
+      });
+    }
+  },
+  
+  logout() {
+    firebase.auth().signOut().then(() => {
+      this.userConnected = false;
+      this.update();
+    });
+  },
+  
+  onMounted() {
+    observeAuthState(user => {
+      if (user) {
+        this.userConnected = true;
+      } else {
+        this.userConnected = false;
       }
+      this.update();
+    });
+  }
 };
 
 
 </script>
+
 
 
 </bar>

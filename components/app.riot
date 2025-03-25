@@ -4,19 +4,29 @@
 
 <router >
 <route path="/~nagathur/projet">
-<h3>Nombre total de résultats : {app.pagination ? app.pagination.items : ""}</h3>
+
+<div if={app.pagination.pages > 1} class="pagination">
+  <button onclick={prevPage} disabled={app.currentPage === 1}>⬅️</button>
+  <button onclick={nextPage} disabled={app.currentPage === app.pagination.pages}>➡️</button>
+</div>
 
 <div class="result">
+  <h3 class="nbresultat">Nombre total de résultats : {app.pagination ? app.pagination.items : ""}</h3>
         <div class="grid-container">
           <div class="grid-item" each={item in app.results}>
-            <a if={app.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}>
+            <a if={app.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.id}>
               <h2 class="title"> {item.title} </h2>
             </a>
-            <a if={app.recherchetype === "artist"} href={"/~nagathur/projet/artists/" + item.id}>
+            <a if={app.recherchetype === "artists"} href={"/~nagathur/projet/artists/" + item.id}>
               <h2 class="title"> {item.title} </h2> 
             </a>
-            <img class="image" src={item.cover_image} alt="Cover" />
-            <p>{item.community.want}  {item.community.have} </p>
+            <img class="image" src={item.cover_image} alt="Cover"/>
+            <p if={item.community && item.community.want !== undefined && item.community.have !== undefined}>
+              Want: {item.community.want} | Have: {item.community.have}
+              </p>    
+              <a if={app.recherchetype === "release"} href={"/~nagathur/projet/release/" + item.master_id}>
+                <p class="master"> Master</p> 
+              </a> 
           </div>
         </div>
       </div>
@@ -27,11 +37,27 @@
 
 
 <route path="/~nagathur/projet/release/:id">
-<release master_id={route.params.id}></release>
+<release releases_id={route.params.id}></release>
 </route>
 
 <route path="/~nagathur/projet/artists/:id">
 <artists artists_id={route.params.id}></artists>
+</route>
+
+<route path="/~nagathur/projet/authlogin/">
+      <authlogin></authlogin>
+</route>
+
+<route path="/~nagathur/projet/authcreate/">
+      <authcreate></authcreate>
+</route>
+
+<route path="/~nagathur/projet/favorites/">
+      <favorites></favorites>
+</route>
+
+<route path="/~nagathur/projet/account/">
+      <account></account>
 </route>
 
 <script> 
@@ -42,22 +68,49 @@ export default{
     query: "",
     results: [],
     pagination: [],
+      currentPage: 1,
   },
   
-  
-  async search(bar) {
+ 
+  async search(bar = { query: "", recherchetype: "" }, page = 1) {
     this.app.recherchetype = bar.recherchetype;
     this.app.query = bar.query;
+    this.app.currentPage = page;
 
-  
-
-    const donnees = await window.searchDiscogs(this.app.query, this.app.recherchetype );
+    const donnees = await window.searchDiscogs(this.app.query, this.app.recherchetype,page );
     this.app.pagination = donnees.pagination;
     this.app.results = donnees.results;
     console.log(donnees);
+    console.log(this.app.pagination.pages);
     this.update();
+  },
+
+goToPage(pageNumber) {
+  this.search({
+    query: this.app.query,
+    recherchetype: this.app.recherchetype
+  }, pageNumber);
+},
+
+prevPage() {
+  if (this.app.currentPage > 1) {
+    this.goToPage(this.app.currentPage - 1);
   }
+},
+
+nextPage() {
+  if (this.app.currentPage < this.app.pagination.pages) {
+    this.goToPage(this.app.currentPage + 1);
+  }
+},
+
+async onMounted() {
+  await this.search({ query: "", recherchetype: "release" });
+}
+
+  
 };
+
 
 
 

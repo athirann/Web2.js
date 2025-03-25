@@ -12,24 +12,43 @@
 <p>Biographie : {state.artistsData.profile}</p>
 </div>
 
+<h5 if={state.artistsData.urls && state.artistsData.urls.length > 0}>Social :</h5>
+<ul if={state.artistsData.urls && state.artistsData.urls.length > 0}>
+<li each={url in state.artistsData.urls}>
+<a href={url} target="_blank">{url}</a>
+</li>
+</ul>
+
 
 </div>
+</div>
+<div class="releases-scroll-container">
+  <div class="grid-container-artist">
+    <div class="grid-item-artist" each={item in state.artistReleases}>
+      <h4>{item.title} - {item.year}</h4>
+      <p>{item.artist}</p>
+    </div>
   </div>
+</div>
+
 
 <script>
 
 export default {
   props: ["artists_id"],
-
+  
   state:{
     artistsData: null ,
-   
+    artistReleases : null,
+    
   },
   
   async onMounted() {
     const donnees = await window.artistDiscogs(this.props.artists_id);
-    this.state.artistsData = donnees;
-    console.log(this.state.artistsData);
+    this.state.artistsData = donnees.artist;
+    this.state.artistReleases = donnees.releases.releases;
+    console.log("artists : ",this.state.artistsData);
+    console.log("release : " ,this.state.artistReleases);
     this.update();
   },
 };

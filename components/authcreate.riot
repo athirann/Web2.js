@@ -1,0 +1,37 @@
+<authcreate>
+
+
+<div class="auth-container"> 
+<h3 class="title"> Crée un compte</h3>
+
+<input class="email" type="email" placeholder="Email" ref="signupEmail">
+<input class="password" type="password" placeholder="Mot de passe" ref="signupPassword">
+<button class="buttonlogin" onclick={signup}> Crée un compte</button>
+</div>
+
+
+
+<script>
+
+export default{
+  
+  
+  signup() {
+    const email = this.root.querySelector('.email').value;
+    const password = this.root.querySelector('.password').value;
+    signUp(email, password);
+  },
+  
+  onMounted() {
+    observeAuthState(user => {
+      if (user) {
+        console.log("Connecté :", user.email);
+      } else {
+        console.log("Déconnecté");
+      }
+    });
+  }
+  
+}
+</script>
+</authcreate>

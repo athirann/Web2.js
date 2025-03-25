@@ -1,0 +1,65 @@
+<favorites>
+
+<div if={state.favorites.length > 0}>
+    <h2>Vos Favoris</h2>
+    <div class="result">
+        <div class="grid-container">
+    <ul>
+      <li class="grid-item" each={favorite in state.favorites}>
+      <h2 class="title"> {favorite.title}</h2>
+        <img class="image" src={favorite.cover_image} alt={favorite.title} width="100">
+        <button class="removefav" onclick={() => removeFavorite(favorite.id)}>Retirer des favoris</button>
+      </li>
+    </ul>
+    </div>
+    </div>
+  </div>
+  <div if={state.favorites.length === 0}>
+    <p>Vous n'avez pas encore de favoris.</p>
+  </div>
+
+
+  <script>
+    export default {
+      state: {
+        favorites: []
+      },
+
+      async onMounted() {
+        const user = firebase.auth().currentUser;
+        if (user) {
+          const favoritesRef = firebase.firestore()
+            .collection('users')
+            .doc(user.uid)
+            .collection('favorites');
+
+          favoritesRef.onSnapshot((snapshot) => {
+            const favorites = [];
+            snapshot.forEach((doc) => {
+              favorites.push({ id: doc.id, ...doc.data() });
+            });
+            this.state.favorites = favorites;
+            this.update();
+          });
+        } else {
+          console.log("Utilisateur non connecté.");
+        }
+      },
+
+      async removeFavorite(favoriteId) {
+        const user = firebase.auth().currentUser;
+        if (user) {
+          await firebase.firestore()
+            .collection('users')
+            .doc(user.uid)
+            .collection('favorites')
+            .doc(favoriteId)
+            .delete();
+          console.log("favoris retiré");
+        } else {
+          console.log("non connecté")
+        }
+      }
+    }
+  </script>
+</favorites>

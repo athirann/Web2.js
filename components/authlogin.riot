@@ -1,0 +1,42 @@
+<authlogin>
+
+<div class="auth-container"> 
+  <h3 class="title"> Connexion</h3>
+
+  <input class="email" type="email" placeholder="Email">
+  <input class="password" type="password" placeholder="Mot de passe">
+  <button class="buttonlogin" onclick={login}> Connexion</button>
+  <a class="buttoncreate" href="/~nagathur/projet/authcreate/">Crée un compte</a>
+
+</div>
+
+
+<script>
+function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+  export default {
+
+    login() {
+      const email = this.root.querySelector('.email').value;
+      const password = this.root.querySelector('.password').value;
+      logIn(email, password);
+    },
+
+
+  
+    
+    onMounted() {
+      observeAuthState(async user => {
+        if (user) {
+          console.log("Connecté :", user.email);
+          await sleep(200);
+          window.location.href = "/~nagathur/projet/";
+
+        }
+        
+      });
+    }
+  }
+</script>
+</authlogin>

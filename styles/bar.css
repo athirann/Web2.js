@@ -1,0 +1,234 @@
+bar {
+    background: linear-gradient(-45deg, 
+      #3a3f52 0%,
+      #2c2f3b 10%,
+      #262934 20%,
+      #2a2d38 30%,
+      #303645 40%,
+      #313c4f 50%,
+      #303645 60%,
+      #2a2d38 70%,
+      #262934 80%,
+      #2c2f3b 90%,
+      #3a3f52 100%
+    );
+    background-size: 800% 800%;
+    animation: gradientFlow 40s linear infinite;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  
+
+  
+  bar h1 {
+    margin: 0;
+    font-size: 10px; /* ← Réduit la taille du titre */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  bar a i {
+    font-size: 22px;
+    color: white;
+    transition: color 0.3s;
+    margin-left: 10px;
+  }
+  
+  bar a i:hover {
+    color: #1db954;
+  }
+  
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  bar select, bar input {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background-color: #444;
+    color: #e1e1e1;
+  }
+  
+  bar button {
+    background-color: #1db954;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+  }
+  
+  bar button:hover {
+    background-color: #1ed760;
+  }
+  
+  bar select:focus, bar input:focus {
+    outline: none;
+    border-color: #1db954;
+  }
+  
+  @media (max-width: 768px) {
+    bar {
+      flex-direction: column;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    .controls {
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+    bar select, bar input, bar button {
+      width: 100%;
+    }
+  }
+
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(270deg, 
+      #22242e 0%,
+      #22242e 5%,
+      #22242e 10%,
+      #1c2d72 15%,
+      #22242e 20%,
+      #1c2d72 25%,
+      #2f384b 30%,
+      #1c2d72 35%,
+      #6a173d 40%,
+      #364258 45%,
+      #344053 50%,
+      #1c2d72 55%,
+      #6a173d 60%,
+      #2b3546 65%,
+      #ab5f07 70%,
+      #2a2d3a 75%,
+      #6a173d 80%,
+      #1c2d72 85%,
+      #2a2d3a 90%,
+      #22242e 100%
+    );
+    background-size: 1000% 1000%;
+    animation: gradientFlow 50s linear infinite;
+    color: #e1e1e1;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+  
+
+  .logo-title {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* espace entre le logo et le texte */
+  }
+  
+  .logo-title img {
+    width: 40px;  /* super petit */
+    height: 40px;
+  }
+  
+  
+  .logo-title h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  
+  .logo-title a {
+    text-decoration: none;
+    color: #e1e1e1;
+  }
+
+  .logo-title img:hover {
+    transform: rotate(720deg) scale(1.1, 8.1) ;
+    transition: 3s ease;
+  }
+  
+  
+  @keyframes gradientFlow {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  
+  .buttonconnect {
+    background-color: green;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+  }
+
+  .buttondisconnect {
+    background-color: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+  }
+
+
+
+  .user-menu {
+    position: relative;
+  }
+  
+  .user-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  .dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background-color: #feed0070;
+    border: 1px solid #00eb08;
+    border-radius: 8px;
+    display: none; /* caché par défaut */
+    flex-direction: column;
+    min-width: 150px;
+    z-index: 10;
+  }
+  
+  /* Quand on passe sur .user-menu, montrer le dropdown */
+  .user-menu:hover .dropdown {
+    display: flex;
+  }
+  
+  .dropdown a, .dropdown button {
+    color: white;
+    padding: 10px;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .dropdown button.logout-btn {
+    background-color: red;
+    color: white;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  .dropdown a:hover, .dropdown button:hover {
+    background-color: #1db954;
+  }
+  
