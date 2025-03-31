@@ -134,8 +134,8 @@ bar {
   }
   
   .logo-title img {
-    width: 40px;  /* super petit */
-    height: 40px;
+    width: 50px;  /* super petit */
+    height: 50px;
   }
   
   
@@ -150,8 +150,8 @@ bar {
   }
 
   .logo-title img:hover {
-    transform: rotate(720deg) scale(1.1, 8.1) ;
-    transition: 3s ease;
+    transform: rotate(10000000deg) scale(1.1, 1.1) ;
+    transition: 5s ease;
   }
   
   

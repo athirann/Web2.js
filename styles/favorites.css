@@ -6,13 +6,9 @@
   }
   
   .grid-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
     max-width: 90%;
     margin: 0 auto;
   }
-  
   .grid-item {
     background-color: #3a3f52;
     border-radius: 10px;

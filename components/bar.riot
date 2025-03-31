@@ -3,7 +3,7 @@
 
 <div class="logo-title">
 <img src="styles/apple.png" alt="Logo aPeule Muzic">
-<h1 class="bar "><a href="/~nagathur/projet/">aPeule Muzik</a></h1>
+<h1 class="bar "><a href="#">aPeule Muzik</a></h1>
 </div>
 
 <div class="controls">
@@ -16,13 +16,13 @@
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
 <button onclick={search}>Rechercher</button>
 
-<a class="buttonconnect" href="/~nagathur/projet/authlogin/" if={!userConnected}>Connexion</a>
+<a class="buttonconnect" href="#/authlogin/" if={!userConnected}>Connexion</a>
 
 <div class="user-menu" if={userConnected}>
     <img src="styles/user-icon.png" alt="User Icon" class="user-icon">
     <div class="dropdown">
-    <a href="/~nagathur/projet/account/">Mes compte</a>
-      <a href="/~nagathur/projet/favorites/">Mes Favoris</a>
+    <a href="#/account/">Mes compte</a>
+      <a href="#/favorites/">Mes Favoris</a>
       <button onclick={logout} class="logout-btn">Déconnexion</button>
     </div>
   </div>

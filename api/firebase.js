@@ -10,29 +10,39 @@ const firebaseConfig = {
   
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
-  
-  async function signUp(email, password) {
-    try {
+  const db = firebase.firestore();
+
+  async function signUp(email, password,pseudo) {
+    await db.collection("users").doc(email).set({
+      email: email,
+      pseudo: pseudo,
+      addedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
       await firebase.auth().createUserWithEmailAndPassword(email, password);
-      alert("Compte créé !");
-    } catch (error) {
-      alert("Erreur: " + error.message);
-    }
+     
   }
 
   async function logIn(email, password) {
       await firebase.auth().signInWithEmailAndPassword(email, password);
     
   }
+
   
-  window.logIn = logIn;
+  
   
   
   window.observeAuthState = function(callback) {
     auth.onAuthStateChanged(callback);
   };
 
-  const db = firebase.firestore();
+  window.getUserData = async function () {
+    const user = firebase.auth().currentUser;
+    const doc = await db.collection("users").doc(user.email).get();
+    const data = doc.data();
+    console.log("Pseudo :", data.pseudo);
+    return data;
+    };    
+
 
   window.addFavorite = async function(releaseId, releaseData) {
     const user = firebase.auth().currentUser;
@@ -42,15 +52,14 @@ const firebaseConfig = {
     }
   
     try {
-      // Crée un doc spécifique pour cet utilisateur
       await db.collection("users")
-      .doc(user.uid)
+      .doc(user.email)
       .collection("favorites")
       .doc(releaseId)
       .set({
         id: releaseId,
         title: releaseData.title,
-        cover_image: releaseData.cover_image, // par exemple
+        cover_image: releaseData.cover_image, 
         addedAt: firebase.firestore.FieldValue.serverTimestamp()
       });
       alert("Favori ajouté !");

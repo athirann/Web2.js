@@ -83,3 +83,19 @@
     cursor: not-allowed;
   }
   
+  .nbresultat {
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s;
+  }
+  .fav-btn:hover {
+    transform: scale(1.1);
+  }
+  

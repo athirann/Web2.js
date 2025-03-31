@@ -1,22 +1,20 @@
 <favorites>
 
 <div if={state.favorites.length > 0}>
-    <h2>Vos Favoris</h2>
-    <div class="result">
-        <div class="grid-container">
-    <ul>
-      <li class="grid-item" each={favorite in state.favorites}>
-      <h2 class="title"> {favorite.title}</h2>
+  <h2>Vos Favoris</h2>
+  <div class="result">
+    <div class="grid-container">
+      <div class="grid-item" each={favorite in state.favorites}>
+        <h2 class="title">{favorite.title}</h2>
         <img class="image" src={favorite.cover_image} alt={favorite.title} width="100">
         <button class="removefav" onclick={() => removeFavorite(favorite.id)}>Retirer des favoris</button>
-      </li>
-    </ul>
-    </div>
+      </div>
     </div>
   </div>
-  <div if={state.favorites.length === 0}>
-    <p>Vous n'avez pas encore de favoris.</p>
-  </div>
+</div>
+<div if={state.favorites.length === 0}>
+  <p>Vous n'avez pas encore de favoris.</p>
+</div>
 
 
   <script>
@@ -30,7 +28,7 @@
         if (user) {
           const favoritesRef = firebase.firestore()
             .collection('users')
-            .doc(user.uid)
+            .doc(user.email)
             .collection('favorites');
 
           favoritesRef.onSnapshot((snapshot) => {

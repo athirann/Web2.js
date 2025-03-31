@@ -4,6 +4,7 @@
 <div class="auth-container"> 
 <h3 class="title"> Crée un compte</h3>
 
+<input class="pseudo" type="text" placeholder="pseudo" ref="Pseudo">
 <input class="email" type="email" placeholder="Email" ref="signupEmail">
 <input class="password" type="password" placeholder="Mot de passe" ref="signupPassword">
 <button class="buttonlogin" onclick={signup}> Crée un compte</button>
@@ -17,9 +18,10 @@ export default{
   
   
   signup() {
+    const pseudo = this.root.querySelector('.pseudo').value;
     const email = this.root.querySelector('.email').value;
     const password = this.root.querySelector('.password').value;
-    signUp(email, password);
+    signUp(email, password, pseudo);
   },
   
   onMounted() {

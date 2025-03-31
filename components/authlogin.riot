@@ -6,7 +6,7 @@
   <input class="email" type="email" placeholder="Email">
   <input class="password" type="password" placeholder="Mot de passe">
   <button class="buttonlogin" onclick={login}> Connexion</button>
-  <a class="buttoncreate" href="/~nagathur/projet/authcreate/">Crée un compte</a>
+  <a class="buttoncreate" href="#/authcreate/">Crée un compte</a>
 
 </div>
 
@@ -31,7 +31,7 @@ function sleep(ms) {
         if (user) {
           console.log("Connecté :", user.email);
           await sleep(200);
-          window.location.href = "/~nagathur/projet/";
+          window.location.href = "#";
 
         }
         
