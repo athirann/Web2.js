@@ -13,12 +13,13 @@ const firebaseConfig = {
   const db = firebase.firestore();
 
   async function signUp(email, password,pseudo) {
-    await db.collection("users").doc(email).set({
-      email: email,
-      pseudo: pseudo,
-      addedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
       await firebase.auth().createUserWithEmailAndPassword(email, password);
+      const user = firebase.auth().currentUser;
+      await db.collection("users").doc(user.uid).set({
+        email: email,
+        pseudo: pseudo,
+        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
      
   }
 
@@ -37,7 +38,7 @@ const firebaseConfig = {
 
   window.getUserData = async function () {
     const user = firebase.auth().currentUser;
-    const doc = await db.collection("users").doc(user.email).get();
+    const doc = await db.collection("users").doc(user.uid).get();
     const data = doc.data();
     console.log("Pseudo :", data.pseudo);
     return data;
@@ -53,7 +54,7 @@ const firebaseConfig = {
   
     try {
       await db.collection("users")
-      .doc(user.email)
+      .doc(user.uid)
       .collection("favorites")
       .doc(releaseId)
       .set({

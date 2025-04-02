@@ -11,6 +11,8 @@
 <option>Type ? </option>
 <option value="artists">Par Artiste</option>
 <option value="release">Release</option>
+<option value="master">Master</option>
+
 </select>
 
 <input type="text" oninput={updateQuery} placeholder="Rechercher">
@@ -21,7 +23,6 @@
 <div class="user-menu" if={userConnected}>
     <img src="styles/user-icon.png" alt="User Icon" class="user-icon">
     <div class="dropdown">
-    <a href="#/account/">Mes compte</a>
       <a href="#/favorites/">Mes Favoris</a>
       <button onclick={logout} class="logout-btn">Déconnexion</button>
     </div>

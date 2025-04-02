@@ -10,8 +10,11 @@ export async function searchDiscogs(query, recherchetype, page=1) {
     } else if (recherchetype === "release") {
         typeParam = "release";
     }
+    else if (recherchetype === "master") {
+        typeParam = "master";
+    }
 
-    const réponses = await fetch(`https://api.discogs.com/database/search?q=${query}&per_page=30000&type=${typeParam}&key=${clé}&secret=${clépassecrete}&page=${page}`);
+    const réponses = await fetch(`https://api.discogs.com/database/search?q=${query}&per_page=20&type=${typeParam}&key=${clé}&secret=${clépassecrete}&page=${page}`);
     return réponses.json(); 
 }
 

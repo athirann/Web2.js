@@ -1,0 +1,80 @@
+<master>
+
+<div if={state.masterData}>
+  <div class="release-container">
+
+    <div class="left-column">
+      <div class="master-info-container">
+        <h1>{state.masterData.title}</h1>
+        <p>Styles : {state.masterData.styles ? state.masterData.styles.join(", ") : "Non spécifié"}</p>
+        <div>
+        <img class="imagealbums" if={state.masterData.images && state.masterData.images.length > 0}
+          src={state.masterData.images[0].resource_url}
+          alt="Cover Image">
+      </div>
+      </div>
+
+      <div class="artists-container">
+        <h3>Artistes</h3>
+        <ul if={state.masterData.artists}>
+          <li each={artist in state.masterData.artists}>
+            <img class="imgreleases" src={artist.thumbnail_url} alt="Cover Image">
+            <div>
+              <p>{artist.name}</p>
+              <a if={artist.resource_url} href={artist.resource_url} target="_blank">Voir l'artiste</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right-column">
+
+      
+
+      <div class="note-container">
+        <h3>Note de l'album</h3>
+        <p if={state.masterData.notes}>{state.masterData.notes}</p>
+      </div>
+
+      <div class="tracklist-container">
+        <h3>Tracklist</h3>
+        <ul if={state.masterData.tracklist}>
+          <li each={track in state.masterData.tracklist}>
+            <p>{track.position} - {track.title} - {track.duration}</p>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+export default {
+  props: ["master_id"],
+  
+  state:{
+    masterData: null ,
+    
+  },
+  
+  async onMounted() {
+    const donnees = await window.masterdiscogs(this.props.master_id);
+    this.state.masterData = donnees;
+    console.log(this.state.masterData);
+
+    this.update();
+  },
+ 
+};
+
+
+
+</script>
+
+</master>
+

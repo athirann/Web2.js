@@ -18,7 +18,9 @@
 <div class="result">
         <div class="grid-container">
           <div class="grid-item" each={item in app.results}>
-<button class="fav-btn" onclick={toggleFavorite}>
+            <button class="fav-btn" onclick={toggleFavorite}>
+             
+
   <svg if={!isFavorite} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="gold" width="24" height="24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.4 4.29a1 1 0 00.95.69h4.517c.969 0 1.371 1.24.588 1.81l-3.655 2.656a1 1 0 00-.364 1.118l1.4 4.29c.3.921-.755 1.688-1.54 1.118L12 16.347l-3.655 2.656c-.785.57-1.84-.197-1.54-1.118l1.4-4.29a1 1 0 00-.364-1.118L4.186 9.717c-.783-.57-.38-1.81.588-1.81h4.517a1 1 0 00.95-.69l1.4-4.29z" />
   </svg>
@@ -26,7 +28,11 @@
   <svg if={isFavorite} xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" stroke="none" width="24" height="24">
     <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
   </svg>
-</button>            <a if={app.recherchetype === "release"} href={"#/release/" + item.id}>
+</button>            
+            <a if={app.recherchetype === "release"} href={"#/release/" + item.id}>
+              <h2 class="title"> {item.title} </h2>
+            </a>
+            <a if={app.recherchetype === "master"} href={"#/master/" + item.id}>
               <h2 class="title"> {item.title} </h2>
             </a>
             <a if={app.recherchetype === "artists"} href={"#/artists/" + item.id}>
@@ -36,7 +42,7 @@
             <p if={item.community && item.community.want !== undefined && item.community.have !== undefined}>
               Want: {item.community.want} | Have: {item.community.have}
               </p>    
-              <a if={app.recherchetype === "release"} href={"#/release/" + item.master_id}>
+              <a if={app.recherchetype === "release"} href={"#/master/" + item.master_id}>
                 <p class="master"> Master</p> 
               </a> 
           </div>
@@ -49,6 +55,10 @@
 <release releases_id={route.params.id}></release>
 </route>
 
+<route path="#/master/:id">
+  <master master_id={route.params.id}></master>
+  </route>
+  
 <route path="#/artists/:id">
 <artists artists_id={route.params.id}></artists>
 </route>
@@ -65,9 +75,7 @@
       <favorites></favorites>
 </route>
 
-<route path="/account/">
-      <account></account>
-</route>
+
 
 </router>
 
@@ -124,32 +132,21 @@ async onMounted() {
   await this.search({ query: "", recherchetype: "release" });
 },
 
-
-  addToFavorites() {
-  const user = firebase.auth().currentUser;
-  if (user) {
-    const releaseId = this.props.releases_id;
-    const releaseData = {
-      title: this.state.albumData.title,
-      cover_image: this.state.albumData.images ? this.state.albumData.images[0].resource_url : ""
-    };
-    window.addFavorite(releaseId, releaseData);
-  }
-},
-
 state: {
   isFavorite: false,
 },
 
-toggleFavorite() {
-  if (this.state.isFavorite) {
-    this.removeFavorite();
-  } else {
-   this.addToFavorites();
-  }
-  this.state.isFavorite = !this.state.isFavorite;
-  this.update();
+toggleFavorite(item) {
+  const releaseId = item.id;
+  const releaseData = {
+    title: item.title,
+    cover_image: item.cover_image
+  };
+
+  window.addFavorite(releaseId, releaseData);
 }
+
+
 
   
 };
