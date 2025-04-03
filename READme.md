@@ -6,4 +6,4 @@
 
 ## Site
 
-[**aPeule Musik**](https://dwarves.iut-fbleau.fr/~nagathur/projet/)
+[*aPeule Muzik*](https://dwarves.iut-fbleau.fr/~nagathur/projet/)
