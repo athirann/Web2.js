@@ -15,49 +15,32 @@
 <div if={state.favorites.length === 0}>
   <p>Vous n'avez pas encore de favoris.</p>
 </div>
-
+<div if={state.isLoading} class="loader">
+  <img alt="Chargement..." />
+</div>
 
   <script>
     export default {
       state: {
+        isLoading: false,
         favorites: []
       },
 
       async onMounted() {
-        const user = firebase.auth().currentUser;
-        if (user) {
-          const favoritesRef = firebase.firestore()
-            .collection('users')
-            .doc(user.uid)
-            .collection('favorites');
-
-          favoritesRef.onSnapshot((snapshot) => {
-            const favorites = [];
-            snapshot.forEach((doc) => {
-              favorites.push({ id: doc.id, ...doc.data() });
-            });
-            this.state.favorites = favorites;
-            this.update();
-          });
-        } else {
-          console.log("Utilisateur non connecté.");
-        }
+      this.state.isLoading = true;
+      this.update();
+      this.state.favorites = await window.getFavorites();
+      this.state.isLoading = false;
+      this.update();
       },
+      
+// pour retirer les favoris
+    async removeFavorite(favoriteId) {
+    await window.removeFavorite(favoriteId);
+    this.state.favorites = await window.getFavorites(); // recharger les favoris après suppression
+    this.update();
+  }
 
-      async removeFavorite(favoriteId) {
-        const user = firebase.auth().currentUser;
-        if (user) {
-          await firebase.firestore()
-            .collection('users')
-            .doc(user.uid)
-            .collection('favorites')
-            .doc(favoriteId)
-            .delete();
-          console.log("favoris retiré");
-        } else {
-          console.log("non connecté")
-        }
-      }
     }
   </script>
 </favorites>

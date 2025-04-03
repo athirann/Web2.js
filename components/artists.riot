@@ -31,6 +31,9 @@
   </div>
 </div>
 
+<div if={state.isLoading} class="loader">
+  <img alt="Chargement..." />
+</div>
 
 <script>
 
@@ -44,11 +47,12 @@ export default {
   },
   
   async onMounted() {
+    this.state.isLoading = true;
+    this.update();
     const donnees = await window.artistDiscogs(this.props.artists_id);
     this.state.artistsData = donnees.artist;
     this.state.artistReleases = donnees.releases.releases;
-    console.log("artists : ",this.state.artistsData);
-    console.log("release : " ,this.state.artistReleases);
+    this.state.isLoading = false;
     this.update();
   },
 };

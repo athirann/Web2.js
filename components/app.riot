@@ -9,8 +9,8 @@
  <h3 class="nbresultat" style="text-align: center;">
     Nombre total de résultats : {app.pagination ? app.pagination.items : ""}
     <div if={app.pagination.pages > 1} class="pagination">
-  <button onclick={prevPage} disabled={app.currentPage === 1}>⬅️</button>
-  <button onclick={nextPage} disabled={app.currentPage === app.pagination.pages}>➡️</button>
+  <button onclick={() => changePage(-1)} disabled={app.currentPage === 1}>⬅️</button>
+<button onclick={() => changePage(1)} disabled={app.currentPage === app.pagination.pages}>➡️</button>
 </div>
 
   </h3>
@@ -18,24 +18,24 @@
 <div class="result">
         <div class="grid-container">
           <div class="grid-item" each={item in app.results}>
-            <button class="fav-btn" onclick={toggleFavorite}>
+
+            <a class="fav-btn" onclick={() => toggleFavorite(item)}>
+            <svg if={!isFavorite} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="gold" width="24" height="24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.4 4.29a1 1 0 00.95.69h4.517c.969 0 1.371 1.24.588 1.81l-3.655 2.656a1 1 0 00-.364 1.118l1.4 4.29c.3.921-.755 1.688-1.54 1.118L12 16.347l-3.655 2.656c-.785.57-1.84-.197-1.54-1.118l1.4-4.29a1 1 0 00-.364-1.118L4.186 9.717c-.783-.57-.38-1.81.588-1.81h4.517a1 1 0 00.95-.69l1.4-4.29z" />
+            </svg>
+
+            <svg if={isFavorite} xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" stroke="none" width="24" height="24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+            </svg>
+            </a>           
              
-
-  <svg if={!isFavorite} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="gold" width="24" height="24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.4 4.29a1 1 0 00.95.69h4.517c.969 0 1.371 1.24.588 1.81l-3.655 2.656a1 1 0 00-.364 1.118l1.4 4.29c.3.921-.755 1.688-1.54 1.118L12 16.347l-3.655 2.656c-.785.57-1.84-.197-1.54-1.118l1.4-4.29a1 1 0 00-.364-1.118L4.186 9.717c-.783-.57-.38-1.81.588-1.81h4.517a1 1 0 00.95-.69l1.4-4.29z" />
-  </svg>
-
-  <svg if={isFavorite} xmlns="http://www.w3.org/2000/svg" fill="gold" viewBox="0 0 24 24" stroke="none" width="24" height="24">
-    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-  </svg>
-</button>            
             <a if={app.recherchetype === "release"} href={"#/release/" + item.id}>
               <h2 class="title"> {item.title} </h2>
             </a>
             <a if={app.recherchetype === "master"} href={"#/master/" + item.id}>
               <h2 class="title"> {item.title} </h2>
             </a>
-            <a if={app.recherchetype === "artists"} href={"#/artists/" + item.id}>
+            <a if={app.recherchetype === "artist"} href={"#/artists/" + item.id}>
               <h2 class="title"> {item.title} </h2> 
             </a>
             <img class="image" src={item.cover_image} alt="Cover"/>
@@ -47,6 +47,10 @@
               </a> 
           </div>
         </div>
+      </div>
+
+      <div if={state.isLoading} class="loader">
+        <img  alt="Chargement..." />
       </div>
 
 </route>
@@ -80,8 +84,6 @@
 </router>
 
 
-
-
 <script> 
 
 export default{
@@ -95,6 +97,8 @@ export default{
   
  
   async search(bar = { query: "", recherchetype: "" }, page = 1) {
+    this.state.isLoading = true;
+    this.update();
     this.app.recherchetype = bar.recherchetype;
     this.app.query = bar.query;
     this.app.currentPage = page;
@@ -102,53 +106,38 @@ export default{
     const donnees = await window.searchDiscogs(this.app.query, this.app.recherchetype,page );
     this.app.pagination = donnees.pagination;
     this.app.results = donnees.results;
-    console.log(donnees);
-    console.log(this.app.pagination.pages);
+    this.state.isLoading = false;
     this.update();
+
   },
 
-goToPage(pageNumber) {
+goToPage(newPage) {
   this.search({
     query: this.app.query,
     recherchetype: this.app.recherchetype
-  }, pageNumber);
+  }, newPage);
 },
 
-prevPage() {
-  if (this.app.currentPage > 1) {
-    this.goToPage(this.app.currentPage - 1);
+changePage(direction) {
+  const newPage = this.app.currentPage + direction;
+  if (newPage >= 1 && newPage <= this.app.pagination.pages) {
+    this.goToPage(newPage);
   }
 },
-
-nextPage() {
-  if (this.app.currentPage < this.app.pagination.pages) {
-    this.goToPage(this.app.currentPage + 1);
-  }
-},
-
-
 
 async onMounted() {
   await this.search({ query: "", recherchetype: "release" });
 },
 
-state: {
-  isFavorite: false,
-},
 
 toggleFavorite(item) {
-  const releaseId = item.id;
+  const releaseId = String(item.id);
   const releaseData = {
     title: item.title,
     cover_image: item.cover_image
   };
-
   window.addFavorite(releaseId, releaseData);
 }
-
-
-
-  
 };
 
 

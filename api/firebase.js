@@ -12,7 +12,7 @@ const firebaseConfig = {
   const auth = firebase.auth();
   const db = firebase.firestore();
 
-  async function signUp(email, password,pseudo) {
+  window.signUp = async function(email, password,pseudo) {
       await firebase.auth().createUserWithEmailAndPassword(email, password);
       const user = firebase.auth().currentUser;
       await db.collection("users").doc(user.uid).set({
@@ -23,14 +23,10 @@ const firebaseConfig = {
      
   }
 
-  async function logIn(email, password) {
+  window.logIn = async function (email, password) {
       await firebase.auth().signInWithEmailAndPassword(email, password);
     
   }
-
-  
-  
-  
   
   window.observeAuthState = function(callback) {
     auth.onAuthStateChanged(callback);
@@ -46,7 +42,7 @@ const firebaseConfig = {
 
 
   window.addFavorite = async function(releaseId, releaseData) {
-    const user = firebase.auth().currentUser;
+    const user = firebase.auth().currentUser; //  recupere les info de l'utilisateur !
     if (!user) {
       alert("Connecte-toi !");
       return;
@@ -56,7 +52,7 @@ const firebaseConfig = {
       await db.collection("users")
       .doc(user.uid)
       .collection("favorites")
-      .doc(releaseId)
+      .doc(String(releaseId))
       .set({
         id: releaseId,
         title: releaseData.title,
@@ -69,7 +65,40 @@ const firebaseConfig = {
     }
   };
 
+  window.getFavorites = async function () {
+    const user = firebase.auth().currentUser;
+    if (!user) {
+      console.log("Utilisateur non connecté");
+      return [];
+    }
+  
+    const snapshot = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("favorites")
+      .get();
+  
+    return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  };
+  
+
+  window.removeFavorite = async function (favoriteId) {
+    const user = firebase.auth().currentUser;
+    if (!user) {
+      console.log("Utilisateur non connecté");
+      return;
+    }
+  
+    await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("favorites")
+      .doc(favoriteId)
+      .delete();
+  
+    console.log("Favori retiré :", favoriteId);
+  };
+  
 
   window.signUp = signUp;
-  window.logIn = logIn;
   

@@ -29,6 +29,8 @@
       </div>
     </div>
 
+    
+
     <div class="right-column">
 
       
@@ -52,7 +54,9 @@
   </div>
 </div>
 
-
+<div if={state.isLoading} class="loader">
+  <img alt="Chargement..." />
+</div>
 
 <script>
 export default {
@@ -64,14 +68,16 @@ export default {
   },
   
   async onMounted() {
+    this.state.isLoading = true;
+    this.update();
     const donnees = await window.releasesdiscogs(this.props.releases_id);
     this.state.albumData = donnees;
-    console.log(this.state.albumData);
+    this.state.isLoading = false;
     this.update();
   },
 
   addToFavorites() {
-  const user = firebase.auth().currentUser;
+  const user = firebase.auth().currentUser; // Les info de l'utilisateur !
   if (user) {
     const releaseId = this.props.releases_id;
     const releaseData = {

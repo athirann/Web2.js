@@ -28,9 +28,9 @@
       </div>
     </div>
 
-    <div class="right-column">
+    
 
-      
+    <div class="right-column">
 
       <div class="note-container">
         <h3>Note de l'album</h3>
@@ -51,6 +51,9 @@
   </div>
 </div>
 
+<div if={state.isLoading} class="loader">
+  <img alt="Chargement..." />
+</div>
 
 
 <script>
@@ -63,10 +66,12 @@ export default {
   },
   
   async onMounted() {
+    this.state.isLoading = true;
+    this.update();
     const donnees = await window.masterdiscogs(this.props.master_id);
     this.state.masterData = donnees;
     console.log(this.state.masterData);
-
+    this.state.isLoading = false;
     this.update();
   },
  
